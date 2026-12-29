@@ -11,8 +11,12 @@ class AdapterError(Exception):
     """The test setup failed, so the run says nothing about the target."""
 
 
-class CleanupError(Exception):
-    """Something the test created may still exist. The whole experiment stops."""
+class StopExperiment(Exception):
+    """Something a person has to look at before any further run."""
+
+
+class CleanupError(StopExperiment):
+    """Something the test created may still exist."""
 
 
 class Adapter(ABC):
