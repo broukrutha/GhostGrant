@@ -8,3 +8,5 @@ dist/
 # Downloaded copies and raw results stay out until they are reviewed for release.
 .cache/
 results/
+# The Claude Code version used by the free check.
+.tools/
