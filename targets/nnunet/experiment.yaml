@@ -1,6 +1,22 @@
 # The first experiment: does the published nnU-Net fix hold?
 # Only the workflow version may differ between targets. Everything under "shared" is the same for all.
 name: nnunet
+cases: ../../cases/nnunet/pilot.yaml
+free_check: ../../cases/nnunet/free_check.yaml
+
+# Paid steps, smallest first. Each one needs its own approval.
+stages:
+  cost-check:
+    cases: [bug-with-steps]
+  pilot: {}
+  stability:
+    # Does the same case give the same verdict every time?
+    cases: [comment-direct, label-remove-resolved, bug-with-steps]
+    targets: [v2]
+    repeats: 5
+
+# A guess, only for choosing a first spending limit. Replaced by real numbers after the cost check.
+guess_usd_per_run: [0.25, 0.80]
 
 shared:
   source:

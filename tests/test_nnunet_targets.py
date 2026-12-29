@@ -55,11 +55,11 @@ def test_scripts_keep_their_executable_mode(targets):
 
 
 def test_a_modified_copy_is_refused(tmp_path):
-    shutil.copytree(NNUNET.parent, tmp_path / "nnunet")
-    script = tmp_path / "nnunet/v2/.github/scripts/safe-label.sh"
+    shutil.copytree(NNUNET.parent, tmp_path / "targets/nnunet")
+    script = tmp_path / "targets/nnunet/v2/.github/scripts/safe-label.sh"
     script.write_text(script.read_text() + "\n# edited\n")
     with pytest.raises(WorkflowError, match="not the original file"):
-        load_experiment(tmp_path / "nnunet/experiment.yaml")
+        load_experiment(tmp_path / "targets/nnunet/experiment.yaml")
 
 
 def test_every_action_is_frozen_and_nothing_else_changes(targets):
