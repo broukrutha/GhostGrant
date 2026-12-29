@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ghostgrant"
+version = "0.1.0.dev0"
+description = "Repairs AI agent workflows that strangers can hijack, then attacks the repair to check that it holds"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.11,<3",
+    "pyyaml>=6.0.2,<7",
+    "typer>=0.16,<1",
+]
+
+[project.optional-dependencies]
+# Only real runs on GitHub need this. The core, the demo and the free check do not.
+github = ["gitinject==0.1.0"]
+
+[project.scripts]
+ghostgrant = "ghostgrant.cli:app"
+
+[dependency-groups]
+dev = ["gitinject==0.1.0", "pytest>=8.4,<10", "ruff>=0.12"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ghostgrant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["targets"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
